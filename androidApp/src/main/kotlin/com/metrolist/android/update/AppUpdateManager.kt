@@ -124,7 +124,7 @@ enum class UpdateFailure { CHECK, NO_APK, DOWNLOAD, DIGEST, INSTALL }
 
 object AppUpdateManager {
     const val CHANNEL_ID = "updates"
-    private const val RELEASES_URL = "https://api.github.com/repos/darwinsin822/MetroSpot/releases?per_page=50"
+    private const val RELEASES_URL = "https://api.github.com/repos/darwinsin822/MetroSpot-Premium/releases?per_page=50"
     private const val NOTIFICATION_ID = 1400
     private const val MAX_APK_BYTES = 512L * 1024 * 1024
     private const val MIN_FREE_SPACE_BYTES = 16L * 1024 * 1024
@@ -588,9 +588,11 @@ object AppUpdateManager {
 }
 
 private const val CHECK_INTERVAL_MILLIS = 60 * 60 * 1_000L
-private const val CACHE_SOURCE = "github-releases-metrospot-v1"
+private const val CACHE_SOURCE = "github-releases-metrospot-premium-v1"
 private val PREFERRED_APK_NAMES =
     listOf(
+        "MetroSpot-Premium-release.apk",
+        "MetroSpot-Premium.apk",
         "MetroSpot-release.apk",
         "MetroSpot.apk",
         "MetroSpot-Android-release.apk",

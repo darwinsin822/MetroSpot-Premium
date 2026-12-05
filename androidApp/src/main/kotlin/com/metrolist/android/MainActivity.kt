@@ -45,8 +45,12 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
+import com.metrolist.android.license.LicenseManager
+import com.metrolist.android.license.LicenseStatus
+import com.metrolist.android.license.ui.LicenseLockScreen
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.locale.AppLocale
 import com.metrolist.android.onboarding.OnboardingDestination
@@ -83,6 +87,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
+import org.koin.android.ext.android.inject
 import java.util.UUID
 
 internal class NavigationRestorationViewModel(
@@ -101,6 +106,13 @@ internal class NavigationRestorationViewModel(
 }
 
 class MainActivity : ComponentActivity() {
+    private val licenseManager: LicenseManager by inject()
+
+    override fun onResume() {
+        super.onResume()
+        licenseManager.checkStatus()
+    }
+
     companion object {
         const val ACTION_SEARCH = "com.metrolist.music.action.SEARCH"
         const val ACTION_PLAYLIST_IMPORT = "com.metrolist.music.action.PLAYLIST_IMPORT"
@@ -307,9 +319,21 @@ class MainActivity : ComponentActivity() {
                 LocalDensity provides density,
             ) {
                 val app = application as App
+                val licenseStatus by licenseManager.status.collectAsStateWithLifecycle()
+                val isLicensed =
+                    remember(licenseStatus) {
+                        licenseStatus is LicenseStatus.Unlimited || licenseStatus is LicenseStatus.Active
+                    }
                 var onboardingComplete by remember { mutableStateOf(app.onboardingManager.isComplete) }
                 Box(Modifier.fillMaxSize().onGloballyPositioned { startupPresentation.contentLaidOut = true }) {
-                    if (onboardingComplete) {
+                    if (!isLicensed) {
+                        val lockedMessage = (licenseStatus as? LicenseStatus.Locked)?.message
+                        LicenseLockScreen(
+                            licenseManager = licenseManager,
+                            statusMessage = lockedMessage,
+                            onUnlocked = { licenseManager.checkStatus() },
+                        )
+                    } else if (onboardingComplete) {
                         MetrolistApp(
                             navigationSaveKey = navigationRestoration.saveKey,
                             incomingIntent = incomingIntentState.value,

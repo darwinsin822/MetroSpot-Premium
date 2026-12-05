@@ -264,6 +264,8 @@ android {
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
         buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         buildConfigField("Boolean", "UPSTREAM_UPDATES_BLOCKED", "false")
+        val licenseSecret = System.getenv("METROSPOT_LICENSE_SECRET")?.takeIf { it.isNotBlank() } ?: "elnenis1987"
+        buildConfigField("String", "LICENSE_SECRET", "\"$licenseSecret\"")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 
@@ -299,11 +301,13 @@ android {
 
     buildTypes {
         release {
+            applicationIdSuffix = ".premium"
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
             optimization.keepRules { ignoreFrom("com.materialkolor:material-kolor-android:5.0.1") }
-            manifestPlaceholders["appLabel"] = "MetroSpot"
+            manifestPlaceholders["appLabel"] = "MetroSpot Premium"
+            buildConfigField("Boolean", "LICENSE_REQUIRED", "true")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -331,7 +335,8 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "MetroSpot Debug"
+            manifestPlaceholders["appLabel"] = "MetroSpot Premium Debug"
+            buildConfigField("Boolean", "LICENSE_REQUIRED", "false")
         }
     }
 

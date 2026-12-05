@@ -7,6 +7,8 @@ package com.metrolist.android.di
 
 import coil3.ImageLoader
 import coil3.imageLoader
+import com.metrolist.android.BuildConfig
+import com.metrolist.android.license.LicenseManager
 import com.metrolist.android.local.scanner.LocalMediaScanner
 import com.metrolist.android.playback.AudioCacheManager
 import com.metrolist.android.playback.ExoPlaybackBenchmarkPlayer
@@ -68,6 +70,7 @@ val appModule =
 
         single { RadioBrowserApi() }
         single { RadioRepository() }
+        single { LicenseManager(androidContext()) }
 
         single<LocalAudioSource> {
             LocalAudioSource { id, song ->

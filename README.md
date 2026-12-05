@@ -1,14 +1,14 @@
 <div align="center">
   <img src="assets/metrospot-logo.png" alt="MetroSpot" width="128" height="128" />
-  <h1>MetroSpot</h1>
-  <p><strong>Cliente de streaming musical, radio en vivo y música local para Android con diseño Material 3 Expressive.</strong></p>
+  <h1>MetroSpot Premium</h1>
+  <p><strong>Cliente de streaming musical, radio en vivo y música local para Android con sistema de licencias temporales y Material 3 Expressive.</strong></p>
 
   <p>
-    <a href="https://github.com/darwinsin822/MetroSpot/releases/latest">
-      <img src="https://img.shields.io/github/v/release/darwinsin822/MetroSpot?style=for-the-badge&color=1ED760&labelColor=0d1117" alt="Último Release" />
+    <a href="https://github.com/darwinsin822/MetroSpot-Premium/releases/latest">
+      <img src="https://img.shields.io/github/v/release/darwinsin822/MetroSpot-Premium?style=for-the-badge&color=1ED760&labelColor=0d1117" alt="Último Release" />
     </a>
-    <a href="https://github.com/darwinsin822/MetroSpot/blob/main/LICENSE">
-      <img src="https://img.shields.io/github/license/darwinsin822/MetroSpot?style=for-the-badge&labelColor=0d1117" alt="Licencia GPL-3.0" />
+    <a href="https://github.com/darwinsin822/MetroSpot-Premium/blob/main/LICENSE">
+      <img src="https://img.shields.io/github/license/darwinsin822/MetroSpot-Premium?style=for-the-badge&labelColor=0d1117" alt="Licencia GPL-3.0" />
     </a>
     <img src="https://img.shields.io/badge/Android-7.0%2B-1ED760?style=for-the-badge&logo=android&logoColor=white&labelColor=0d1117" alt="Android 7.0+" />
   </p>
@@ -44,7 +44,8 @@
 - **Música Local:** pestaña dedicada para explorar y reproducir archivos del dispositivo por canciones, álbumes, artistas y carpetas.
 - **Importación desde Spotify y Soundiiz:** descarga directa de playlists e integración de transferencia musical mediante Soundiiz.
 - **Experiencia completa sin anuncios:** diseño Material 3 Expressive en verde MetroSpot, ícono minimalista compatible con temas monocromáticos de Android 13+, letras sincronizadas con traducción/romanización, reconocimiento de canciones, Listen Together y Google Cast / DLNA.
-- **Actualizaciones automáticas:** comprueba e instala nuevas versiones directamente desde tu repositorio oficial `darwinsin822/MetroSpot`, manteniendo bloqueadas las actualizaciones externas de Metrolist.
+- **Sistema de licencias temporales (`MS1`):** activación segura HMAC-SHA256 / Base32 Crockford vinculada al dispositivo o universal, con planes temporales configurables.
+- **Actualizaciones automáticas:** comprueba e instala nuevas versiones directamente desde `darwinsin822/MetroSpot-Premium`.
 
 ---
 
@@ -52,8 +53,8 @@
 
 Descarga el APK firmado oficial desde la sección de releases:
 
-- **[Descargar MetroSpot v14.0.3 APK](https://github.com/darwinsin822/MetroSpot/releases/latest)** (`Android 7.0+`)
-- **Paquete:** `com.metrospot.music` · **SHA-256 (`v14.0.3`):** `369376510a4c954ba8b4b63016f60f893667ca638b85494e1bab940debbd52ee`
+- **[Descargar MetroSpot Premium v14.0.3 APK](https://github.com/darwinsin822/MetroSpot-Premium/releases/latest)** (`Android 7.0+`)
+- **Paquete:** `com.metrospot.music.premium`
 
 ---
 
