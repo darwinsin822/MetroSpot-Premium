@@ -70,5 +70,4 @@ Requiere JDK 17+ y Android SDK configurado:
 
 ## Licencia
 
-Distribuido bajo la licencia [GNU General Public License v3.0 (GPL-3.0)](LICENSE).  
-Basado en la arquitectura open-source de [Metrolist](https://github.com/MetrolistGroup/Metrolist).
+Distribuido bajo la licencia [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
